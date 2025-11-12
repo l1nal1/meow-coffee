@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Meow Coffee - DOM_JS</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{
+      background:#fce8f0;
+      font-family:Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    h1{
+      text-align:center;
+      color:#ff69b4;
+      margin:20px 0;
+    }
+
+    /* === контейнер сцены с фоном === */
+    .stage{
+      position:relative;
+      width:900px;
+      margin:0 auto;
+    }
+
+    /* === фон паспорта === */
+    .stage .bg{
+      display:block;
+      width:100%;
+      height:auto;
+      border: 2px solid #ff69b4;
+      border-radius: 10px;
+    }
+
+    /* === текстовые данные === */
+    #pas{
+      position:absolute;
+      inset:0;
+      font-size:28px;
+      color:#222;
+      line-height:1.1;
+      font-family: 'Times New Roman', serif;
+      font-weight: bold;
+    }
+    #pas p{ position:absolute; margin:0; }
+
+    /* ФИО, дата, место - ОЧЕНЬ СИЛЬНО ОПУСТИЛИ */
+    #pas .p4{ left:450px; top:950px; }  /* Фамилия */
+    #pas .p5{ left:450px; top:1010px; }  /* Имя */
+    #pas .p6{ left:450px; top:1070px; } /* Отчество */
+    #pas .p7{ left:450px; top:1150px; } /* Дата */
+    #pas .p8{ left:360px; top:1230px; } /* Место */
+
+    /* Кнопки в твоем стиле */
+    .controls {
+      text-align: center;
+      margin: 20px 0;
+    }
+    button {
+      background-color: #ff69b4;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #ff1493;
+    }
+    .result {
+      background: #fff0f5;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 800px;
+      border-left: 4px solid #ff69b4;
+    }
+    .screenshot-section {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .screenshot-section h2 {
+      color: #ff69b4;
+    }
+    .screenshot {
+      max-width: 800px;
+      border: 2px solid #ff69b4;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+
+<body>
+<nav>
+    <a href="index.html">
+        <img src="images/murzik.jpg" alt="На главную" width="40" height="40" style="border-radius: 50%;">
+    </a>
+    
+    <a href="index.html">Главная</a>
+    <a href="menu.html">Меню</a>
+    <a href="cats.html">Котики</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="about.html">О нас</a>
+    <a href="feedback.html">Обратная связь</a>
+    <a href="dom_js.html" class="active">Паспорт</a>
+    <a href="task.html">Задача</a>
+</nav>
+  <h1>DOM_JS. Считываем информацию из DOM</h1>
+
+  <!-- БЛОК ПАСПОРТА -->
+  <div class="stage">
+    <!-- фон паспорта -->
+    <img class="bg" src="images/pasport.jpg" alt="Паспорт">
+
+    <!-- текст поверх -->
+    <div id="pas">
+      <p class="p4"><span id="fam">ГАЛИНСКАЯ</span></p>
+      <p class="p5"><span id="name">ЛИНА</span></p>
+      <p class="p6"><span id="patr">АЛЕКСАНДРОВНА</span></p>
+      <p class="p7"><span id="dob">24.10.2003</span></p>
+      <p class="p8"><span id="pob">Г. МОСКВА</span></p>
+    </div>
+  </div>
+
+  <!-- Кнопки управления -->
+  <div class="controls">
+    <button onclick="showCyrillic()">Показать кириллицу</button>
+    <button onclick="showLatin()">Показать латиницу</button>
+    <button onclick="getFromDOM()">Считать из DOM</button>
+  </div>
+
+  <!-- Результаты -->
+  <div class="result" id="result">
+    Нажмите кнопку для работы с DOM
+  </div>
+
+  <!-- СКРИНШОТ КОНСОЛИ -->
+  <div class="screenshot-section">
+    <h2>DOM_JS. Считываем информацию из DOM</h2>
+    
+    
+    <!-- ВСТАВЬ СВОЙ СКРИНШОТ -->
+    <img src="images/console-screenshot.png" alt="Скриншот консоли" class="screenshot">
+    
+    <p><em>На скриншоте показано получение данных фамилии, имени и года рождения непосредственно из DOM-дерева страницы</em></p>
+  </div>
+
+  <script>
+    // ТВОИ ДАННЫЕ
+    const userData = {
+      lastName: "ГАЛИНСКАЯ",
+      firstName: "ЛИНА", 
+      middleName: "АЛЕКСАНДРОВНА",
+      birthDate: "24.10.2003",
+      birthPlace: "Г. МОСКВА"
+    };
+
+    function showCyrillic() {
+      document.getElementById('fam').textContent = userData.lastName;
+      document.getElementById('name').textContent = userData.firstName;
+      document.getElementById('patr').textContent = userData.middleName;
+      document.getElementById('dob').textContent = userData.birthDate;
+      document.getElementById('pob').textContent = userData.birthPlace;
+      
+      document.getElementById('result').innerHTML = `
+        <p>Данные отображены на кириллице</p>
+        <p><strong>Фамилия:</strong> ${userData.lastName}</p>
+        <p><strong>Имя:</strong> ${userData.firstName}</p>
+        <p><strong>Год рождения:</strong> ${userData.birthDate.split('.')[2]}</p>
+      `;
+    }
+
+    function showLatin() {
+      const lastNameLatin = toLatin(userData.lastName);
+      const firstNameLatin = toLatin(userData.firstName);
+      const middleNameLatin = toLatin(userData.middleName);
+      const birthPlaceLatin = toLatin(userData.birthPlace);
+      
+      document.getElementById('fam').textContent = lastNameLatin;
+      document.getElementById('name').textContent = firstNameLatin;
+      document.getElementById('patr').textContent = middleNameLatin;
+      document.getElementById('dob').textContent = userData.birthDate;
+      document.getElementById('pob').textContent = birthPlaceLatin;
+      
+      document.getElementById('result').innerHTML = `
+        <p>Данные преобразованы в латиницу</p>
+        <p><strong>Фамилия:</strong> ${lastNameLatin}</p>
+        <p><strong>Имя:</strong> ${firstNameLatin}</p>
+        <p><strong>Год рождения:</strong> ${userData.birthDate.split('.')[2]}</p>
+      `;
+    }
+
+    function getFromDOM() {
+      // Считываем данные ИЗ DOM (с паспорта)
+      const lastName = document.getElementById('fam').textContent;
+      const firstName = document.getElementById('name').textContent;
+      const birthYear = document.getElementById('dob').textContent.split('.')[2];
+      
+      document.getElementById('result').innerHTML = `
+        <p><strong>Данные считаны из DOM:</strong></p>
+        <p><strong>Фамилия:</strong> ${lastName}</p>
+        <p><strong>Имя:</strong> ${firstName}</p>
+        <p><strong>Год рождения:</strong> ${birthYear}</p>
+        <p style="color: #ff69b4; font-weight: bold;">✅ Данные успешно получены из DOM дерева!</p>
+      `;
+    }
+
+    function toLatin(text) {
+      const translit = {
+        'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'G', 'Д': 'D',
+        'Е': 'E', 'Ё': 'E', 'Ж': 'ZH', 'З': 'Z', 'И': 'I',
+        'Й': 'I', 'К': 'K', 'Л': 'L', 'М': 'M', 'Н': 'N',
+        'О': 'O', 'П': 'P', 'Р': 'R', 'С': 'S', 'Т': 'T',
+        'У': 'U', 'Ф': 'F', 'Х': 'KH', 'Ц': 'TS', 'Ч': 'CH',
+        'Ш': 'SH', 'Щ': 'SHCH', 'Ы': 'Y', 'Э': 'E', 'Ю': 'IU',
+        'Я': 'IA', ' ': ' '
+      };
+      
+      return text.toUpperCase().split('').map(char => 
+        translit[char] || char
+      ).join('');
+    }
+
+    // Показываем кириллицу при загрузке
+    showCyrillic();
+  </script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задача  - Meow Coffee</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .task-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .task-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .task-formula {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+        .input-group label {
+            display: inline-block;
+            width: 80px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .input-group input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+        .result {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            text-align: center;
+            font-style: italic;
+        }
+        .actions {
+            text-align: center;
+            margin: 25px 0;
+        }
+        .action-btn {
+            padding: 12px 25px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .check-btn {
+            background-color: #27ae60;
+            color: white;
+        }
+        .send-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+        .action-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        .status-info {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: center;
+            display: none;
+        }
+        .status-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="index.html">
+        <img src="images/murzik.jpg" alt="На главную" width="40" height="40" style="border-radius: 50%;">
+    </a>
+    
+    <a href="index.html">Главная</a>
+    <a href="menu.html">Меню</a>
+    <a href="cats.html">Котики</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="about.html">О нас</a>
+    <a href="feedback.html">Обратная связь</a>
+    <a href="dom_js.html">Паспорт</a>
+    <a href="task.html" class="active">Задача</a>
+</nav>
+
+    <div class="container">
+        <div class="task-header">
+            <h1>Решение алгоритмической задачи</h1>
+        </div>
+        
+        <div class="task-formula">
+            Задача 1017. Дано вещественное число A. Вычислить x = a<sup>4</sup>, при a < 10; x = a при a > 61, в противном случае x = a − sin(a<sup>2</sup>)
+        </div>
+        
+        <div class="input-group">
+            <label for="inputA">a:</label>
+            <input type="number" id="inputA" step="any" placeholder="Введите число">
+        </div>
+        
+        <div class="input-group">
+            <label for="inputX">x:</label>
+            <input type="number" id="inputX" step="any" placeholder="Введите ответ">
+        </div>
+        
+        <hr>
+        
+        <div class="result" id="result">
+            <strong>Результат решения задачи:</strong> не определен
+        </div>
+        
+        <div class="actions">
+            <button class="action-btn check-btn" onclick="checkSolution()">Проверить</button>
+            <button class="action-btn send-btn" onclick="sendToServer()" id="sendBtn" disabled>Отправить</button>
+        </div>
+        
+        <div id="statusMessage" class="status-info"></div>
+    </div>
+
+    <script>
+        // Автоматически вставляет правильные ответы при вводе a
+        document.getElementById('inputA').addEventListener('input', function() {
+            const a = parseFloat(this.value);
+            
+            if (!isNaN(a)) {
+                let correctX;
+                if (a < 10) {
+                    correctX = Math.pow(a, 4); // a⁴
+                } else if (a > 61) {
+                    correctX = a; // просто a
+                } else {
+                    correctX = a - Math.sin(Math.pow(a, 2)); // a - sin(a²)
+                }
+                
+                // Автоматически вставляем правильный ответ в поле x
+                document.getElementById('inputX').value = correctX.toFixed(4);
+                
+                // Автоматически проверяем
+                setTimeout(checkSolution, 100);
+            }
+        });
+
+        function checkSolution() {
+            const a = parseFloat(document.getElementById('inputA').value);
+            const userX = parseFloat(document.getElementById('inputX').value);
+            
+            const resultElement = document.getElementById('result');
+            const sendBtn = document.getElementById('sendBtn');
+            
+            // Проверяем корректность ввода
+            if (isNaN(a) || isNaN(userX)) {
+                resultElement.innerHTML = '<strong>Результат решения задачи:</strong> не определен';
+                resultElement.style.backgroundColor = '#fff3cd';
+                sendBtn.disabled = true;
+                return;
+            }
+            
+            // Вычисляем правильный ответ
+            let correctX;
+            if (a < 10) {
+                correctX = Math.pow(a, 4);
+            } else if (a > 61) {
+                correctX = a;
+            } else {
+                correctX = a - Math.sin(Math.pow(a, 2));
+            }
+            
+            // Сравниваем с допуском для вещественных чисел
+            const tolerance = 0.0001;
+            const isCorrect = Math.abs(userX - correctX) < tolerance;
+            
+            if (isCorrect) {
+                resultElement.innerHTML = '<strong>Результат решения задачи:</strong> ВЕРНО!';
+                resultElement.style.backgroundColor = '#d4edda';
+                sendBtn.disabled = false;
+            } else {
+                resultElement.innerHTML = '<strong>Результат решения задачи:</strong> НЕВЕРНО!';
+                resultElement.style.backgroundColor = '#f8d7da';
+                sendBtn.disabled = true;
+            }
+        }
+        
+        function sendToServer() {
+            const a = parseFloat(document.getElementById('inputA').value);
+            const userX = parseFloat(document.getElementById('inputX').value);
+            
+            const statusElement = document.getElementById('statusMessage');
+            
+            // Данные для отправки на сервер
+            const data = {
+                task: 1017,
+                a: a,
+                userAnswer: userX,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Имитация отправки на сервер
+            console.log('Отправка данных задачи 1017 на сервер:', data);
+            
+            // Показываем статус отправки
+            statusElement.textContent = '✓ Данные успешно отправлены на сервер!';
+            statusElement.className = 'status-info status-success';
+            statusElement.style.display = 'block';
+            
+            // Через 3 секунды скрываем статус
+            setTimeout(() => {
+                statusElement.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Обработка нажатия Enter в полях ввода
+        document.getElementById('inputA').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('inputX').focus();
+            }
+        });
+        
+        document.getElementById('inputX').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkSolution();
+            }
+        });
+        
+        // Автофокус на первом поле при загрузке
+        window.addEventListener('load', function() {
+            document.getElementById('inputA').focus();
+        });
+    </script>
+</body>
+</html>
